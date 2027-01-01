@@ -1,0 +1,433 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "./design/tokens.css";
+@import "./design/bundle.css";
+
+/* What this page adds to the design system. */
+:root {
+  --band: #111111;
+  --card-edge: #d1d5db;
+  /* The system's own lists have no web font for Korean. */
+  --font-sans: "Pretendard Variable", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Pretendard Variable", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --band: var(--hp-plate);
+    --card-edge: #ffffff33;
+  }
+}
+
+html {
+  background: var(--hp-page);
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--band);
+  color: var(--hp-body);
+  font: 400 17px/1.6 var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+h1,
+h2 {
+  color: var(--hp-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--hp-ink);
+  outline-offset: 2px;
+}
+
+code {
+  font: 0.9em var(--font-mono);
+  white-space: nowrap;
+}
+
+b {
+  color: var(--hp-ink);
+  font-weight: 600;
+}
+
+.lead {
+  color: var(--hp-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.caption {
+  color: var(--hp-muted);
+  font-size: 14px;
+}
+
+.wrap {
+  box-sizing: border-box;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  --gutter: 16px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+  background: var(--hp-raised);
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 11;
+  padding: 8px 16px;
+  border-radius: var(--radius-button);
+}
+
+/* Navigation */
+.top {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu {
+  position: fixed;
+  inset: 80px 8px auto;
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--popover);
+  box-shadow: var(--shadow-window);
+}
+
+.menu a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  color: var(--hp-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--accent);
+}
+
+/* Sections */
+main {
+  position: relative;
+  margin-top: -72px;
+  padding: 72px 0 32px;
+  border-radius: 0 0 var(--radius-band) var(--radius-band);
+  background: var(--hp-page);
+}
+
+main > section {
+  padding-block: 56px;
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.hero > .lead {
+  max-width: 620px;
+}
+
+.hero > .cal-btn {
+  height: 54px;
+  margin-top: 8px;
+  padding-inline: 26px;
+  font-size: 17px;
+}
+
+.hero > .cal-feature {
+  width: 100%;
+  max-width: 1120px;
+  margin-top: 28px;
+  padding-bottom: 8px;
+  text-align: start;
+}
+
+.features {
+  display: grid;
+  gap: 40px;
+}
+
+/* The recordings have the page's own background, so the card around them carries the color and the edge. */
+.cal-feature {
+  background: var(--hp-field);
+  box-shadow: 0 0 0 1px var(--card-edge), 0 12px 32px -16px #0000004d;
+}
+
+.feature {
+  gap: 20px;
+  padding: 24px 8px 8px;
+}
+
+@media (min-width: 810px) {
+  .wrap {
+    --gutter: 24px;
+  }
+
+  .top {
+    padding-inline: 24px;
+  }
+
+  .menu-open {
+    display: none;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .features {
+    gap: 56px;
+  }
+
+  main {
+    padding-bottom: 64px;
+  }
+
+  main > section {
+    padding-block: 80px;
+  }
+
+  .head {
+    margin-bottom: 36px;
+  }
+
+}
+
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 50px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  main > section:not(.hero) {
+    padding-block: 104px;
+  }
+
+  /* The video is as wide as the 760 px window it was recorded in, so its text is as large as in the app. */
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .feature__text {
+    order: 1;
+    padding-inline: 12px 32px;
+  }
+
+  .features .feature h3 {
+    font-size: 26px;
+    line-height: 1.35;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* The system's plate has a fixed height; here the recording sets it. */
+.cal-feature > .cal-feature__plate {
+  position: relative;
+  height: auto;
+  padding: 0;
+}
+
+/* The app's sidebar is nearly the card's colour, so a line marks where the app's window ends. */
+.cal-feature > .cal-feature__plate::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--card-edge);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.cal-feature > .cal-feature__plate:last-child {
+  margin-bottom: 0;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature h3 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.feature p {
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 9;
+  height: 44px;
+  box-shadow: var(--shadow-window);
+}
+
+.toggle[hidden] {
+  display: none;
+}
+
+.cal-accordion summary {
+  font-size: 17px;
+}
+
+.cal-accordion p {
+  text-wrap: pretty;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 52px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 36px;
+  border-radius: var(--radius-lg);
+  color: var(--hp-ink);
+  background: var(--hp-field);
+  font-weight: 700;
+  line-height: 36px;
+  text-align: center;
+}
+
+/* Footer: a dark band that the page rests on. */
+/* The bottom padding keeps the last links clear of the fixed button. */
+footer {
+  padding-block: 56px 104px;
+  color: #ffffffb3;
+  font-size: 14px;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+footer nav {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+footer .brand {
+  margin: 0;
+  color: #ffffff;
+}
+
+footer nav a {
+  padding-block: 4px;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffffff;
+}
+
+footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.steps + .note {
+  margin-top: 28px;
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--hp-muted);
+  font-size: 15px;
+}

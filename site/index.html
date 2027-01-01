@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <title>disk-god: 내 컴퓨터 용량, 누가 쓰고 있을까요?</title>
+    <meta name="description" content="폴더 크기만이 아니라, 그 공간을 쓰는 게임과 프로그램을 이름으로 알려줘요." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="disk-god: 내 컴퓨터 용량, 누가 쓰고 있을까요?" />
+    <meta property="og:description" content="폴더 크기만이 아니라, 그 공간을 쓰는 게임과 프로그램을 이름으로 알려줘요." />
+    <meta property="og:url" content="https://taruboy.github.io/disk-god/" />
+    <meta property="og:image" content="https://taruboy.github.io/disk-god/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 가기</a>
+
+    <header class="top">
+      <nav class="cal-nav" aria-label="주 메뉴">
+        <a class="cal-nav__brand brand" href="./"><img src="./icon.png" alt="" width="28" height="28" />disk-god</a>
+        <div class="cal-nav__links">
+          <a href="#features">기능</a>
+          <a href="#safety">안전</a>
+          <a href="#install">설치</a>
+        </div>
+        <a class="cal-btn" href="https://github.com/Taruboy/disk-god">GitHub</a>
+        <button class="cal-icon-btn menu-open" type="button" popovertarget="menu" aria-label="메뉴 열기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+        </button>
+      </nav>
+      <nav class="menu" id="menu" aria-label="메뉴" popover>
+        <a href="#features">기능</a>
+        <a href="#safety">안전</a>
+        <a href="#install">설치</a>
+      </nav>
+    </header>
+
+    <button class="cal-btn toggle" id="toggle" type="button" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path /></svg><span></span>
+    </button>
+
+    <main id="main">
+      <section class="wrap hero">
+        <h1>내 컴퓨터 용량, <br />누가 쓰고 있을까요?</h1>
+        <p class="lead">폴더 크기만이 아니라, 그 공간을 쓰는 게임과 프로그램을 이름으로 알려줘요.</p>
+        <a class="cal-btn cal-btn--primary cal-btn--lg" href="https://github.com/Taruboy/disk-god/releases/latest">Windows용 내려받기</a>
+        <p class="caption">무료 오픈소스예요. 64비트 Windows에서 쓸 수 있어요.</p>
+        <div class="cal-feature">
+            <div class="cal-feature__plate">
+              <video muted loop playsinline preload="none" width="1600" height="1048" poster="./media/overview-light.webp" data-poster-dark="./media/overview-dark.webp" aria-label="영상: 스캔을 시작하면 퍼센트가 오르고, 주인별 목록에서 게임 묶음을 여는 화면">
+                <source media="(prefers-color-scheme: dark)" src="./media/overview-dark.mp4" type="video/mp4" />
+                <source src="./media/overview-light.mp4" type="video/mp4" />
+              </video>
+            </div>
+        </div>
+        <p class="caption">예시 데이터로 찍은 화면이에요.</p>
+      </section>
+
+      <section class="wrap" id="features">
+        <div class="head">
+          <h2>폴더 이름 대신 프로그램 이름으로.</h2>
+          <p class="lead">무엇이 공간을 쓰는지 먼저 보고, 지울지는 직접 정해요.</p>
+        </div>
+        <div class="features">
+          <article class="cal-feature feature">
+            <div class="feature__text">
+              <h3>주인별로 보기</h3>
+              <p>설치 폴더와 다른 곳에 있는 데이터를 한 게임으로 묶어서 보여줘요. 폴더 위치와 찾은 근거도 함께 볼 수 있어요.</p>
+            </div>
+            <div class="cal-feature__plate">
+              <video muted loop playsinline preload="none" width="1200" height="900" poster="./media/owners-light.webp" data-poster-dark="./media/owners-dark.webp" aria-label="영상: 게임 하나를 열어 설치 폴더와 다른 곳의 데이터를 보는 화면">
+                <source media="(prefers-color-scheme: dark)" src="./media/owners-dark.mp4" type="video/mp4" />
+                <source src="./media/owners-light.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </article>
+          <article class="cal-feature feature">
+            <div class="feature__text">
+              <h3>정리해도 되는 이유까지</h3>
+              <p>임시 파일이나 캐시처럼 정리해도 되는 것을 이유와 함께 보여줘요. 미리 체크된 것은 없어요. 지울 것은 직접 골라요.</p>
+            </div>
+            <div class="cal-feature__plate">
+              <video muted loop playsinline preload="none" width="1200" height="900" poster="./media/suggest-light.webp" data-poster-dark="./media/suggest-dark.webp" aria-label="영상: 정리 제안에서 이유를 보고 두 항목을 고르는 화면">
+                <source media="(prefers-color-scheme: dark)" src="./media/suggest-dark.mp4" type="video/mp4" />
+                <source src="./media/suggest-light.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </article>
+          <article class="cal-feature feature">
+            <div class="feature__text">
+              <h3>지우기 전에 항상 물어봐요</h3>
+              <p>무엇을 얼마나 지우는지 확인 창에서 다시 보여줘요. 취소하면 아무것도 지우지 않아요.</p>
+            </div>
+            <div class="cal-feature__plate">
+              <video muted loop playsinline preload="none" width="1200" height="900" poster="./media/confirm-light.webp" data-poster-dark="./media/confirm-dark.webp" aria-label="영상: 정리 버튼을 누르면 확인 창이 뜨고, 취소를 누르는 화면">
+                <source media="(prefers-color-scheme: dark)" src="./media/confirm-dark.mp4" type="video/mp4" />
+                <source src="./media/confirm-light.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap split" id="safety">
+        <div class="head">
+          <h2>결정은 항상 직접 해요.</h2>
+          <p class="lead">설치하기 전에 궁금할 만한 것을 모았어요.</p>
+        </div>
+        <div class="cal-accordion">
+          <details open>
+            <summary>파일을 마음대로 지우나요?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>아니요. 스캔은 파일을 읽기만 해요. 정리, 제거, 복원을 하기 전에는 항상 확인 창이 떠요.</p>
+          </details>
+          <details>
+            <summary>지운 파일을 되돌릴 수 있나요?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>아니요. 정리로 지운 파일은 휴지통으로 가지 않아서 되돌릴 수 없어요. OneDrive 폴더에서 지우면 다른 기기에서도 지워져요. 확인 창에서 미리 알려줘요.</p>
+          </details>
+          <details>
+            <summary>인터넷으로 무언가를 보내나요?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>앱은 인터넷으로 아무것도 보내지 않아요. 설치할 때 Windows 구성 요소인 WebView2가 없으면 Microsoft에서 받아요.</p>
+          </details>
+          <details>
+            <summary>관리자 권한이 필요한가요?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>아니요. 다만 관리자 권한 없이 스캔하면 읽지 못하는 공간이 더 많아요.</p>
+          </details>
+          <details>
+            <summary>분류가 틀릴 수도 있나요?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>네. 폴더 이름으로 주인을 찾는 경우가 있어서 틀릴 수 있어요. 어떤 근거로 찾았는지 함께 보여줘요.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap split" id="install">
+        <div class="head">
+          <h2>설치는 세 단계예요.</h2>
+          <p class="lead">관리자 권한 없이 설치돼요.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><a href="https://github.com/Taruboy/disk-god/releases/latest">최신 버전</a>에서 <code>x64-setup.exe</code>로 끝나는 파일을 받아 실행해요.</li>
+            <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보</b>를 누르고 <b>실행</b>을 눌러요. 아직 서명하지 않은 앱이라 뜨는 창이에요.</li>
+            <li>앱을 열고 <b>스캔 시작</b>을 눌러요.</li>
+          </ol>
+          <p class="note">"스마트 앱 컨트롤"이 막았다는 창이 뜨면 설치할 수 없는 PC예요. 보안 기능은 끄지 마세요.</p>
+          <p class="note">아직 여러 PC에서 시험하지 못했어요. 설치하기 전에 <a href="https://github.com/Taruboy/disk-god#알려진-제한">알려진 제한</a>을 읽어 주세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a class="cal-nav__brand brand" href="./"><img src="./icon.png" alt="" width="28" height="28" />disk-god</a>
+        <nav aria-label="하단 메뉴">
+          <a href="https://github.com/Taruboy/disk-god">소스 코드</a>
+          <a href="https://github.com/Taruboy/disk-god/issues">문제 알리기</a>
+          <a href="https://github.com/Taruboy/disk-god/releases">업데이트 내역</a>
+          <a href="https://github.com/Taruboy/disk-god/blob/main/LICENSE">MIT 라이선스</a>
+          <a href="https://github.com/Taruboy/disk-god/blob/main/THIRD_PARTY_NOTICES.txt">오픈소스 고지</a>
+        </nav>
+        <p>GitHub Issues는 누구나 볼 수 있어요. 올리기 전에 개인 정보가 없는지 확인해 주세요.</p>
+      </div>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

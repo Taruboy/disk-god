@@ -1,0 +1,188 @@
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+
+/* Design tokens: the cal.com-style system (DESIGN.md), laid out as a Windows program. Components use only these variables.
+   Monochrome: the primary action is near-black in light and near-white in dark; colour is kept for status only
+   (green = reclaimable, red = destructive/irreversible, amber = caution). */
+:root {
+  color-scheme: light;
+  --font: "Pretendard Variable", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --fs-caption: 12px; --fs-body: 14px; --fs-title: 16px; --fs-heading: 17px; --fs-figure: 20px;
+  --fw-regular: 400; --fw-medium: 500; --fw-strong: 600;
+  --lh: 1.5;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --row-h: 34px; --head-h: 42px; --control-h: 32px;
+  --radius-xs: 6px; --radius-sm: 8px; --radius-inner: 8px; --radius-md: 10px; --radius-lg: 12px; --radius-full: 999px;
+  --focus-ring: 2px solid var(--focus);
+
+  --canvas: #ffffff;
+  --bg: #ffffff;
+  --plate: #f6f7f8; /* the sidebar, the status bar and the boxes inside a list */
+  --chip: #ffffff; /* the chosen half of a toggle */
+  --surface: #f3f4f6;
+  --surface-hover: #f3f4f6;
+  --border: #e5e7eb;
+  --border-strong: #8b9099;
+  --text: #242424;
+  --text-muted: #61656f;
+  --text-faint: #9ca3af;
+  --accent: #242424;
+  --accent-hover: #3d3d3d;
+  --on-accent: #ffffff;
+  --focus: #6b7280;
+  --reclaim: #15803d;
+  --danger: #c62828; /* 5.0:1 on the grey hover surface, where #dc2626 fell to 4.4 */
+  --danger-hover: #a51d1d;
+  --on-danger: #ffffff;
+  --warn: #b45309;
+  --scrim: rgb(15 23 42 / 0.32);
+  --tm-dir: #e4e7ec;
+  --tm-file: #f3f4f6;
+  --tm-sys: #ece5d8;
+  --tm-dim: #f6f6f7;
+  --tm-others: #fafafa;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-chip: 0 0 0 1px rgb(15 35 75 / 0.07), 0 1px 2px rgb(15 35 75 / 0.08);
+  --float: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -6px rgb(15 30 50 / 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: #161616;
+    --bg: #1c1c1c;
+    --plate: #1f1f1f;
+    --chip: #2e2e2e;
+    --surface: #2a2a2a;
+    --surface-hover: #262626;
+    --border: rgb(255 255 255 / 0.1);
+    --border-strong: rgb(255 255 255 / 0.36);
+    --text: #fafafa;
+    --text-muted: #a1a1a1;
+    --text-faint: #6b6b6b;
+    --accent: #e5e5e5;
+    --accent-hover: #ffffff;
+    --on-accent: #171717;
+    --focus: #8f8f8f;
+    --reclaim: #4ade80;
+    --danger: #f87171;
+    --danger-hover: #fca5a5;
+    --on-danger: #171717;
+    --warn: #fbbf24;
+    --scrim: rgb(0 0 0 / 0.6);
+    --tm-dir: #34343a;
+    --tm-file: #262626;
+    --tm-sys: #3b352b;
+    --tm-dim: #1f1f1f;
+    --tm-others: #1c1c1c;
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-chip: 0 0 0 1px rgb(255 255 255 / 0.12);
+    --float: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 32px -6px rgb(0 0 0 / 0.7);
+  }
+}
+/* keep-all: Korean wraps between words, not inside them; anywhere: a long token still breaks instead of overflowing */
+body { margin: 0; height: 100vh; overflow: hidden; letter-spacing: -0.005em; font: var(--fs-body)/var(--lh) var(--font); background: var(--canvas); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; cursor: default; user-select: none; -webkit-font-smoothing: antialiased; }
+/* labels don't select, like any Windows program; what someone may want to copy does */
+.detail, .panel, .dlg, input, textarea { user-select: text; }
+::selection { background: var(--surface); color: var(--text); }
+:where(*:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; }
+
+/* Buttons: white with a hairline and a soft shadow; the primary is a near-black fill with a top highlight.
+   Element defaults sit in :where() so component styles always win. */
+:where(button) {
+  box-sizing: border-box; height: var(--control-h); padding: 0 var(--space-3); white-space: nowrap;
+  font: inherit; font-weight: var(--fw-medium); color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-xs); cursor: default;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+:where(button:not(:disabled):hover) { background: var(--surface-hover); }
+:where(button:not(:disabled):active) { background: var(--surface); }
+/* disabled = muted fill + muted label (no opacity), so a disabled dark/red button never reads as a pale live one */
+:where(button:disabled) { cursor: default; color: var(--text-muted); background: var(--surface); border-color: var(--border); box-shadow: none; }
+.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: var(--shadow-primary); }
+.primary:not(:disabled):hover, .primary:not(:disabled):active { background: var(--accent-hover); border-color: var(--accent-hover); }
+.destructive { background: var(--danger); color: var(--on-danger); border-color: var(--danger); font-weight: var(--fw-strong); box-shadow: var(--shadow-primary); }
+.destructive:not(:disabled):hover, .destructive:not(:disabled):active { background: var(--danger-hover); border-color: var(--danger-hover); }
+.primary:disabled, .destructive:disabled { color: var(--text-muted); background: var(--surface); border-color: var(--border); font-weight: var(--fw-regular); box-shadow: none; }
+.link { height: auto; padding: 0; border: 0; border-radius: 3px; background: none; box-shadow: none; color: var(--text); font-weight: var(--fw-medium); text-align: left; white-space: normal; text-underline-offset: 3px; }
+.link:disabled { background: none; color: var(--text-muted); }
+.link:not(:disabled):hover, .link:not(:disabled):active { background: none; text-decoration: underline; }
+.small { height: 28px; padding: 0 10px; border-radius: var(--radius-xs); }
+/* quiet: a borderless text button for a per-row secondary action (추천하지 않기) so a column of them doesn't outweigh the group action.
+   Same hit area and focus ring; muted label is 5.3:1 on the hover tint, the label darkens to ink on hover */
+.quiet { color: var(--text-muted); background: none; border-color: transparent; box-shadow: none; }
+.quiet:not(:disabled):hover, .quiet:not(:disabled):active { color: var(--text); background: var(--surface-hover); }
+.quiet:disabled { background: none; border-color: transparent; }
+
+:where(input:not([type]), input[type="text"]) {
+  box-sizing: border-box; height: var(--control-h); padding: 0 var(--space-3); font: inherit;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-xs);
+}
+:where(input[type="checkbox"]) { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+
+/* Text roles */
+.mut { color: var(--text-muted); }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.warn { color: var(--warn); }
+.danger { color: var(--danger); font-weight: var(--fw-strong); }
+.reclaim { color: var(--reclaim); }
+
+/* Lists: the groups of a tab share one frame with a line between them.
+   clip, not hidden: hidden would make the group a scroll container and stop its head from sticking */
+main section:not(.scan) { background: var(--bg); border: 1px solid var(--border); border-bottom-width: 0; overflow: clip; }
+main section:not(.scan):first-of-type { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+main section:not(.scan):last-of-type { border-bottom-width: 1px; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+main section:not(.scan):only-of-type { border-radius: var(--radius-md); }
+/* an open group: room under its last row */
+main section:not(.scan):has(> :nth-child(2)) { padding-bottom: 6px; }
+/* a jump link landed on this group (lib/reveal.ts): a ring that fades over 2 s; reduced motion: the ring holds, then goes */
+main section.flash { position: relative; z-index: 2; animation: flash 2s ease-out; }
+@keyframes flash { from, 40% { box-shadow: 0 0 0 2px var(--accent); } to { box-shadow: 0 0 0 2px transparent; } }
+@media (prefers-reduced-motion: reduce) { main section.flash { animation: none; box-shadow: 0 0 0 2px var(--accent); } }
+
+/* Rows: 34px, a rounded hover tint, no lines */
+.tr {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--space-2); width: 100%;
+  min-height: var(--row-h); height: auto; padding: 0 var(--space-3); margin: 0;
+  border: 0; border-radius: var(--radius-xs); background: none; box-shadow: none;
+  color: var(--text); font-weight: var(--fw-regular); text-align: left; white-space: normal;
+}
+button.tr:focus-visible { outline-offset: -2px; }
+button.tr:not(:disabled):hover, .hov:hover { background: var(--surface-hover); }
+.grp { min-height: var(--head-h); padding-left: var(--space-4); border-radius: 0; font-weight: var(--fw-strong); }
+/* group head with a "?" beside it (a button can't hold a button): the head fills the row, the tip sits in a 20px slot */
+/* sticky: a long group keeps its title, total and group actions in view while its rows scroll */
+.gh { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-2); padding-right: var(--space-4); background: var(--bg); }
+/* an open group: a line under its head, so rows scrolling beneath the stuck head stay apart from it */
+.gh:not(:last-child) { box-shadow: 0 1px 0 var(--border); }
+.gh:hover { background: var(--surface-hover); }
+.gh > .tr { flex: 1; width: auto; min-width: 0; }
+.gh > .slot { width: 20px; flex: none; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the open/closed arrow, drawn (the CSP allows no data: image) */
+.caret { position: relative; display: inline-block; width: 20px; height: 20px; margin-right: var(--space-2); vertical-align: -5px; }
+.caret::after { content: ""; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; border: solid var(--text-muted); border-width: 0 1.6px 1.6px 0; transform: translate(-70%, -50%) rotate(-45deg); transition: transform 120ms ease-out; }
+[aria-expanded="true"] > .name > .caret::after { transform: translate(-50%, -70%) rotate(45deg); }
+.grp .caret, .kind .caret { width: 24px; height: 24px; margin-right: 10px; vertical-align: -7px; }
+@media (prefers-reduced-motion: reduce) { .caret::after { transition: none; } }
+/* how many: a small badge beside a group's name */
+.cnt { display: inline-block; margin-left: var(--space-1); padding: 0 6px; border-radius: 5px; background: var(--surface); font-size: var(--fs-caption); font-weight: var(--fw-medium); vertical-align: 1px; }
+/* the box starts under its row's name and ends 16px before the card */
+.detail { margin: var(--space-1) var(--space-4) var(--space-3) 50px; padding: 10px 20px; background: var(--plate); border-radius: var(--radius-inner); }
+.path { text-align: left; word-break: break-all; text-decoration: underline; text-decoration-color: var(--border-strong); }
+
+/* Panels: [자세히], running/result strips */
+.panel { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.btns { display: flex; gap: var(--space-2); }
+
+/* Dialogs */
+.overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: var(--scrim); }
+.dlg {
+  box-sizing: border-box; width: min(560px, 100% - 32px); max-height: 85vh; overflow: auto;
+  padding: 20px; background: var(--bg); color: var(--text);
+  border: 0; border-radius: var(--radius-lg); box-shadow: var(--float);
+}
+.dlg h2 { margin: 0 0 var(--space-3); font-size: var(--fs-heading); font-weight: var(--fw-strong); line-height: 1.3; }
+.dlg p { margin: var(--space-2) 0; }
+.dlg .btns { justify-content: flex-end; margin-top: 20px; }

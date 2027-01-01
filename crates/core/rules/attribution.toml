@@ -1,0 +1,258 @@
+# 귀속 규칙. 이름은 소문자로 쓴다 (비교는 대소문자 무시).
+
+# v0.2.0 시스템 항목. key: 볼륨 루트 기준 소문자 경로.
+[[system]]
+key = "pagefile.sys"
+label = "페이징 파일"
+note = "메모리가 부족할 때 쓰는 공간. 설정 > 시스템 > 정보 > 고급 시스템 설정에서 조정"
+
+[[system]]
+key = "hiberfil.sys"
+label = "최대 절전 파일"
+note = "최대 절전·빠른 시작용. `powercfg /h off`로 끌 수 있음"
+
+[[system]]
+key = "swapfile.sys"
+label = "스왑 파일"
+note = "스토어 앱용 페이징 공간"
+
+[[system]]
+key = "system volume information"
+label = "시스템 볼륨 정보"
+note = "복원 지점 등. 시스템 보호 설정에서 관리"
+
+[[system]]
+key = "$recycle.bin"
+label = "휴지통"
+note = "비우면 회수됨"
+
+[[system]]
+key = 'windows\softwaredistribution'
+label = "Windows 업데이트 캐시"
+note = "디스크 정리 > 시스템 파일 정리"
+
+[[system]]
+key = 'windows\winsxs'
+label = "구성 요소 저장소"
+note = "하드링크가 많아 실제 점유는 표시값과 다를 수 있음. 직접 지우면 안 됨"
+
+# 처리 가능 여부 (spec 4.3). kind: removable | user_data
+[[disposition]]
+kind = "removable"
+reason = "로그"
+dirs = ["logs", "log"]
+exts = ["log"]
+
+[[disposition]]
+kind = "removable"
+reason = "캐시"
+dirs = ["cache", "caches", "shadercache", "gpucache", "code cache", "temp", "tmp"]
+exts = ["tmp"]
+
+[[disposition]]
+kind = "removable"
+reason = "크래시 덤프"
+dirs = ["crashdumps", "crashes"]
+exts = ["dmp"]
+
+[[disposition]]
+kind = "removable"
+reason = "업데이트 후 남은 이전 파일"
+dirs = []
+exts = ["old"]
+
+[[disposition]]
+kind = "user_data"
+reason = "설정·세이브"
+dirs = ["saved", "saves", "savegames", "gamesave", "replays", "config", "settings"]
+exts = []
+
+# 개발 캐시 폴더 (spec 4.1). need: "" | "sibling:<이름>" | "child:<이름>"
+# [[dev_cache]]·[[known_path]]·[[dev_marker]]: deletable(기본 true), false면 blocked(지울 수 없는 이유) 필수.
+[[dev_cache]]
+dir = "node_modules"
+tool = "Node 패키지(node_modules)"
+need = ""
+
+[[dev_cache]]
+dir = "target"
+tool = "Rust 빌드 캐시"
+need = "sibling:cargo.toml"
+
+[[dev_cache]]
+dir = ".venv"
+tool = "Python 가상환경"
+need = "child:pyvenv.cfg"
+deletable = false
+blocked = "직접 설치한 패키지는 다시 만들어지지 않습니다"
+
+[[dev_cache]]
+dir = "venv"
+tool = "Python 가상환경"
+need = "child:pyvenv.cfg"
+deletable = false
+blocked = "직접 설치한 패키지는 다시 만들어지지 않습니다"
+
+[[dev_cache]]
+dir = "__pycache__"
+tool = "Python 바이트코드 캐시"
+need = ""
+
+[[dev_cache]]
+dir = ".gradle"
+tool = "Gradle 캐시"
+need = ""
+deletable = false
+blocked = "설정·인증 파일(gradle.properties)이 함께 있어 직접 정리해 주세요"
+
+[[dev_cache]]
+dir = ".next"
+tool = "Next.js 빌드 캐시"
+need = ""
+
+[[dev_cache]]
+dir = "dist"
+tool = "JS 빌드 결과(dist)"
+need = "sibling:package.json"
+
+# 알려진 전역 경로. base: local(<profile>\AppData\Local) | profile. rel은 소문자.
+[[known_path]]
+base = "local"
+rel = "npm-cache"
+tool = "npm 캐시"
+
+[[known_path]]
+base = "local"
+rel = 'pip\cache'
+tool = "pip 캐시"
+
+[[known_path]]
+base = "profile"
+rel = '.cargo\registry'
+tool = "Cargo 레지스트리 캐시"
+
+[[known_path]]
+base = "profile"
+rel = ".rustup"
+tool = "Rust 툴체인(rustup)"
+deletable = false
+blocked = "지우면 Rust를 다시 설치해야 합니다"
+
+# 가상 디스크(배포판·볼륨 전체가 든 파일). 어디 있든 그 폴더 주인의 본체로 세고, 지워도 되는 것에 넣지 않는다.
+[virtual_disk]
+exts = ["vhdx", "vhd", "vmdk"]
+
+# 제거 전 백업: big_bytes 넘는 항목과 browser_dirs 이름(소문자)은 기본 해제, group_over개 넘으면 작은 항목을 한 줄로 묶음.
+[backup]
+big_bytes = 209715200
+browser_dirs = ["partitions", "indexeddb", "service worker", "code cache", "gpucache", "dawncache", "grshadercache", "blob_storage", "session storage", "local storage", "webstorage", "network"]
+group_over = 50
+
+[stopwords]
+words = ["microsoft", "windows", "google", "apple", "intel", "nvidia", "amd", "cache", "temp", "packages", "common", "data", "local", "roaming", "program", "programs", "software", "users", "public", "default", "games", "game", "launcher", "client", "live", "bin", "commonfiles"]
+
+# 이름과 상관없이 이 파일이 들어 있는 폴더는 개발 캐시 (도구가 남긴 선언이라 AppData·점 폴더 안에서도 적용).
+[[dev_marker]]
+file = ".rustc_info.json"
+tool = "Rust 빌드 캐시"
+
+[[dev_marker]]
+file = "cachedir.tag"
+tool = "캐시 폴더"
+
+# 정리 제안 (suggest.rs)
+[suggest]
+idle_days = 30
+small_bytes = 104857600
+stale_days = 90
+notice_share = 0.05
+notice_recent_days = 30
+unknown_min_bytes = 1073741824
+skip_dirs = [".git", ".hg", ".svn", ".vs", ".idea", ".vscode"]
+
+# 사용 기록 (usage.rs): ④·⑤·확인 불가 대상에서 빼는 백그라운드 프로그램. 비교 값은 normalize_name(strip_version(이름)).
+[usage]
+exclude_contains = ["nvidia", "visualc", "redistributable", "runtime", "driver", "windowskits", "windowssdk", "netframework", "dotnet", "steamworks", "directx", "webview2", "vcredist"]
+exclude_exact = ["steam", "riotclient", "ubisoftconnect", "epicgameslauncher", "eaapp", "battlenet", "diskgod"]
+
+# ③ Windows 설정으로 줄이기. label은 [[system]]의 label과 같다.
+[[setting]]
+label = "최대 절전 파일"
+counted = true
+lose = "끄면 최대 절전·빠른 시작을 쓸 수 없습니다"
+how = "관리자 명령 프롬프트에서 powercfg /h off"
+
+[[setting]]
+label = "Windows 업데이트 캐시"
+counted = true
+lose = "업데이트 되돌리기 파일이 사라질 수 있습니다"
+how = "디스크 정리 > 시스템 파일 정리"
+
+[[setting]]
+label = "휴지통"
+counted = true
+lose = "지운 파일을 복구할 수 없게 됩니다"
+how = "휴지통 비우기"
+
+[[setting]]
+label = "페이징 파일"
+counted = false
+lose = "너무 줄이면 메모리가 부족할 때 프로그램이 멈출 수 있습니다"
+how = "고급 시스템 설정 > 성능 > 가상 메모리"
+
+[[setting]]
+label = "구성 요소 저장소"
+counted = false
+lose = "직접 지우면 안 됩니다"
+how = "디스크 정리 > 시스템 파일 정리"
+
+# 제작사 제품 폴더가 약칭일 때 (Roaming\JetBrains\IdeaIC2025.2 → IntelliJ IDEA Community). 제작사 단위 표.
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "intellijideacommunity"
+folder_prefixes = ["ideaic"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "intellijidea"
+folder_prefixes = ["intellijidea", "ideaiu"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "pycharmcommunity"
+folder_prefixes = ["pycharmce"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "pycharm"
+folder_prefixes = ["pycharm"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "webstorm"
+folder_prefixes = ["webstorm"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "clion"
+folder_prefixes = ["clion"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "goland"
+folder_prefixes = ["goland"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "rider"
+folder_prefixes = ["rider"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "datagrip"
+folder_prefixes = ["datagrip"]
+
+[[vendor_alias]]
+vendor = "jetbrains"
+product = "rustrover"
+folder_prefixes = ["rustrover"]

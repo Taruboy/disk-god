@@ -1,0 +1,21 @@
+{
+  "name": "disk-god-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "record": "node record/record.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "playwright-core": "^1.66.1",
+    "pretendard": "^1.3.9",
+    "typescript": "^5",
+    "vite": "^6",
+    "vitest": "^3.2.7"
+  }
+}
